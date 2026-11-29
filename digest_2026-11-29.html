@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bangalore Morning Digest — November 29, 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f5f5f3;
+    --color-background-tertiary: #eeede8;
+    --color-background-info: #e6f1fb;
+    --color-background-success: #eaf3de;
+    --color-background-warning: #faeeda;
+    --color-background-danger: #fcebeb;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #5f5e5a;
+    --color-text-tertiary: #888780;
+    --color-text-info: #0c447c;
+    --color-text-success: #27500a;
+    --color-text-warning: #633806;
+    --color-text-danger: #791f1f;
+    --color-border-tertiary: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.22);
+    --color-border-primary: rgba(0,0,0,0.32);
+    --color-border-info: #b5d4f4;
+    --color-border-success: #c0dd97;
+    --color-border-warning: #fac775;
+    --color-border-danger: #f7c1c1;
+    --font-sans: system-ui, -apple-system, sans-serif;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #1e1e1c;
+      --color-background-secondary: #2a2a28;
+      --color-background-tertiary: #242422;
+      --color-background-info: #042c53;
+      --color-background-success: #173404;
+      --color-background-warning: #412402;
+      --color-background-danger: #501313;
+      --color-text-primary: #f0efe8;
+      --color-text-secondary: #b4b2a9;
+      --color-text-tertiary: #888780;
+      --color-text-info: #b5d4f4;
+      --color-text-success: #c0dd97;
+      --color-text-warning: #fac775;
+      --color-text-danger: #f7c1c1;
+      --color-border-tertiary: rgba(255,255,255,0.1);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary: rgba(255,255,255,0.28);
+      --color-border-info: #0c447c;
+      --color-border-success: #3b6d11;
+      --color-border-warning: #854f0b;
+      --color-border-danger: #a32d2d;
+    }
+  }
+  body { font-family: var(--font-sans); background: var(--color-background-tertiary); min-height: 100vh; padding: 1.5rem 1rem; }
+  .app { max-width: 680px; margin: 0 auto; padding: 1.5rem 0; }
+  .header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:12px;flex-wrap:wrap}
+  .brand-row{display:flex;align-items:center;gap:10px}
+  .brand-icon{width:38px;height:38px;border-radius:var(--border-radius-md);background:var(--color-background-info);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .brand-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+  .brand-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+  .date-col{text-align:right;flex-shrink:0}
+  .ist-date{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+  .ist-time{font-size:12px;color:var(--color-text-tertiary);margin-top:2px}
+  .sources{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+  .src{font-size:11px;padding:3px 9px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-tertiary)}
+  .status-bar{display:flex;align-items:center;background:var(--color-background-secondary);border:0.5px solid var(--color-border-success);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1rem;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#639922;flex-shrink:0}
+  .status-txt{font-size:13px;color:var(--color-text-secondary)}
+  .tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem}
+  .tab{font-size:12px;padding:5px 12px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:transparent;color:var(--color-text-secondary);cursor:pointer;white-space:nowrap;font-family:var(--font-sans)}
+  .tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent;font-weight:500}
+  .cat-section{display:none;flex-direction:column;gap:10px}
+  .cat-section.visible{display:flex}
+  .ncard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;transition:border-color .15s}
+  .ncard:hover{border-color:var(--color-border-secondary)}
+  .nmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .nsrc{font-size:11px;font-weight:500;color:var(--color-text-info);text-transform:uppercase;letter-spacing:.05em}
+  .ntime{font-size:11px;color:var(--color-text-tertiary)}
+  .nhead{font-size:14px;font-weight:500;color:var(--color-text-primary);line-height:1.5;margin-bottom:5px}
+  .nsum{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+  .footer{margin-top:1.5rem;text-align:center;font-size:11px;color:var(--color-text-tertiary);padding:12px 0;border-top:0.5px solid var(--color-border-tertiary)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div>
+      <div class="brand-row">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-info)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">Bangalore Morning Digest</div>
+          <div class="brand-sub">3 headlines per category · Powered by Claude + Web Search</div>
+        </div>
+      </div>
+    </div>
+    <div class="date-col">
+      <div class="ist-date">Sunday, 29 November 2026</div>
+      <div class="ist-time">9:00 AM IST</div>
+    </div>
+  </div>
+
+  <div class="sources">
+    <span class="src">Times of India</span>
+    <span class="src">The Hindu</span>
+    <span class="src">Deccan Herald</span>
+    <span class="src">InShorts</span>
+    <span class="src">NDTV</span>
+    <span class="src">Economic Times</span>
+    <span class="src">MSN India</span>
+    <span class="src">Google News</span>
+  </div>
+
+  <div class="status-bar">
+    <div class="dot"></div>
+    <span class="status-txt">Digest loaded &nbsp;·&nbsp; Sunday, 29 November 2026 &nbsp;·&nbsp; 9:00 AM IST</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('local',this)">Local Bangalore</button>
+    <button class="tab" onclick="switchTab('national',this)">National India</button>
+    <button class="tab" onclick="switchTab('business',this)">Business &amp; Finance</button>
+    <button class="tab" onclick="switchTab('tech',this)">Technology</button>
+    <button class="tab" onclick="switchTab('intl',this)">International</button>
+  </div>
+
+  <!-- LOCAL BANGALORE -->
+  <div class="cat-section visible" id="cat-local">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Deccan Herald</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Borewells Run Dry in North and East Bengaluru as Water Shortage Worsens</div>
+      <div class="nsum">Weak monsoons have left borewells dry in north and east Bengaluru, particularly on the city's outskirts where households depend heavily on groundwater. The Bangalore Water Supply and Sewerage Board confirmed its regular supply continues, but residents in affected areas face a growing crisis heading into the dry season.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Deccan Herald</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Diljit Dosanjh Concert Triggers Major Traffic Advisory on Tumakuru Road</div>
+      <div class="nsum">Bengaluru traffic police issued an advisory for Tumakuru Road ahead of Diljit Dosanjh's Sunday concert at the BIEC grounds, warning of heavy congestion in both directions from Nelamangala. Commuters have been advised to use alternate routes between 4 PM and midnight to avoid being caught in the anticipated snarls.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">News Karnataka</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Karnataka Statewide Blood Drive Records 21,150 Donors Across 270 Centres</div>
+      <div class="nsum">A statewide blood donation drive in Karnataka saw 21,150 people donate blood at 270 centres across the state, in a significant healthcare mobilisation effort. Officials hailed the turnout as a milestone in strengthening the state's blood bank reserves ahead of the winter season.</div>
+    </div>
+  </div>
+
+  <!-- NATIONAL INDIA -->
+  <div class="cat-section" id="cat-national">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">The Tribune</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">INDIA Bloc Rejects Delimitation Bill, Calls It a Threat to SC/ST Representation</div>
+      <div class="nsum">The opposition INDIA bloc formally rejected the government's proposed delimitation Bill, arguing it would harm the electoral interests of Scheduled Caste and Scheduled Tribe communities. Opposition leaders also demanded that any women's parliamentary quota be calculated on the basis of the existing Lok Sabha seat strength, not post-delimitation figures.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">The Tribune / NDTV</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Uttar Pradesh 2027 Seat-Sharing Talks Begin as Parties Eye Assembly Elections</div>
+      <div class="nsum">Political parties have launched early seat-sharing negotiations for the 2027 Uttar Pradesh Assembly elections, with BJP-Akali discussions also covering PM Modi's December 8 rally in Moga, Punjab. The early start underscores the high political stakes of one of India's most consequential state elections.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">The Tribune</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">J&amp;K National Law University Act to Come Into Force on November 30</div>
+      <div class="nsum">The Jammu &amp; Kashmir National Law University Act will officially come into force on November 30, with campuses planned in both Budgam and Jammu to expand legal education access across the Union Territory. The new institution is expected to serve thousands of students who currently have to travel outside J&amp;K for quality legal studies.</div>
+    </div>
+  </div>
+
+  <!-- BUSINESS & FINANCE -->
+  <div class="cat-section" id="cat-business">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Bloomberg</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Indian Equities Post Best Month in Six Years With Over 11% November Gain</div>
+      <div class="nsum">Indian shares have surged more than 11% in November, making the country's stock market the best-performing major global equity gauge this month and recording the largest monthly gain in over six years. The rally has been accompanied by a surge in options hedging, with Bloomberg noting that many traders are using derivatives to protect against a potential pullback despite the bullish momentum.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Standard / Mint</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Rupee Firms Near 93.90 per Dollar on Strong Foreign Inflows</div>
+      <div class="nsum">The Indian rupee strengthened to near 93.90 per dollar this week, buoyed by sustained foreign institutional investor inflows into domestic equities and bonds. Analysts say continued FII buying, combined with RBI's measured intervention, has supported the currency even as global dollar strength persists.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Economic Times</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Indian Startup Funding Slumps 49% in Latest Week to $146.7 Million</div>
+      <div class="nsum">Indian startup funding fell sharply by 49% to $146.7 million in the latest weekly tally, though AI, fintech, and deeptech sectors continued to attract the most investment. Despite the weekly dip, analysts note that cumulative funding for 2026 remains on track to surpass prior-year levels, driven by mega rounds in AI infrastructure.</div>
+    </div>
+  </div>
+
+  <!-- TECHNOLOGY -->
+  <div class="cat-section" id="cat-tech">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Telangana Today / Business Standard</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Indian AI Startups Raise Record $1.6 Billion in First Nine Months of 2026</div>
+      <div class="nsum">Indian AI startups raised a record $1.6 billion in funding between January and September 2026, nearly double the amount raised during the same period in 2025, with the country producing three new AI unicorns in the process. The funding surge has come even as the number of active investors narrowed, suggesting a concentration of capital in high-conviction bets.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Standard</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Peak XV's Anandan Says India's AI Boom Is Still in Early Stages, Eyes Data Centre Play</div>
+      <div class="nsum">Peak XV Partners' Managing Director Rajan Anandan told investors on Saturday that India's AI startup revolution is still in its early innings, with the country well-positioned to become a global AI data centre hub. He cited India's access to low-cost energy and supportive state policies as key competitive advantages over other Asian markets.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">TechStory / Tice News</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Bengaluru's Matters.AI Closes Rs 115 Crore Pre-Series A Led by Tanglin Venture Partners</div>
+      <div class="nsum">Bengaluru-based data-security startup Matters.AI secured Rs 115 crore in a Pre-Series A funding round led by Tanglin Venture Partners, in one of the week's biggest startup deals. The raise reflects continued investor interest in enterprise cybersecurity and AI-powered data governance solutions amid rapid enterprise AI adoption across India.</div>
+    </div>
+  </div>
+
+  <!-- INTERNATIONAL -->
+  <div class="cat-section" id="cat-intl">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">ABC News / Reuters</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Ukraine Expands Underground Facilities as Russian Aerial Strikes Escalate</div>
+      <div class="nsum">Ukraine is accelerating the construction and expansion of underground facilities to shelter critical infrastructure and civilians as Russian aerial strikes intensify ahead of winter. Officials say the underground resilience strategy is part of a broader effort to harden national defences and maintain essential services through the colder months.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">ABC News / AP</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Taiwan Local Election Results Watched Closely by Beijing as Vote Counting Proceeds</div>
+      <div class="nsum">Taiwanese voters went to the polls for local government elections, with vote counting underway and China closely monitoring the results for signals about the island's political direction. The elections are widely seen as a bellwether contest ahead of the 2028 presidential race, with analysts saying the outcome could influence cross-strait dynamics.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">ABC News / AFP</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Egypt Highway Fire Kills More Than 30 People in Major Road Tragedy</div>
+      <div class="nsum">A devastating fire on an Egyptian highway claimed the lives of more than 30 people in one of the country's deadliest road incidents in recent years. Emergency services responded to the scene and investigations are underway to determine the cause of the fatal blaze.</div>
+    </div>
+  </div>
+
+  <div class="footer">Bangalore Morning Digest &nbsp;·&nbsp; Sunday, 29 November 2026 &nbsp;·&nbsp; 9:00 AM IST &nbsp;·&nbsp; Powered by Claude + Web Search</div>
+
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.cat-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('cat-' + id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
