@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bangalore Morning Digest — November 30, 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f5f5f3;
+    --color-background-tertiary: #eeede8;
+    --color-background-info: #e6f1fb;
+    --color-background-success: #eaf3de;
+    --color-background-warning: #faeeda;
+    --color-background-danger: #fcebeb;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #5f5e5a;
+    --color-text-tertiary: #888780;
+    --color-text-info: #0c447c;
+    --color-text-success: #27500a;
+    --color-text-warning: #633806;
+    --color-text-danger: #791f1f;
+    --color-border-tertiary: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.22);
+    --color-border-primary: rgba(0,0,0,0.32);
+    --color-border-info: #b5d4f4;
+    --color-border-success: #c0dd97;
+    --color-border-warning: #fac775;
+    --color-border-danger: #f7c1c1;
+    --font-sans: system-ui, -apple-system, sans-serif;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #1e1e1c;
+      --color-background-secondary: #2a2a28;
+      --color-background-tertiary: #242422;
+      --color-background-info: #042c53;
+      --color-background-success: #173404;
+      --color-background-warning: #412402;
+      --color-background-danger: #501313;
+      --color-text-primary: #f0efe8;
+      --color-text-secondary: #b4b2a9;
+      --color-text-tertiary: #888780;
+      --color-text-info: #b5d4f4;
+      --color-text-success: #c0dd97;
+      --color-text-warning: #fac775;
+      --color-text-danger: #f7c1c1;
+      --color-border-tertiary: rgba(255,255,255,0.1);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary: rgba(255,255,255,0.28);
+      --color-border-info: #0c447c;
+      --color-border-success: #3b6d11;
+      --color-border-warning: #854f0b;
+      --color-border-danger: #a32d2d;
+    }
+  }
+  body { font-family: var(--font-sans); background: var(--color-background-tertiary); min-height: 100vh; padding: 1.5rem 1rem; }
+  .app { max-width: 680px; margin: 0 auto; padding: 1.5rem 0; }
+  .header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:12px;flex-wrap:wrap}
+  .brand-row{display:flex;align-items:center;gap:10px}
+  .brand-icon{width:38px;height:38px;border-radius:var(--border-radius-md);background:var(--color-background-info);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .brand-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+  .brand-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+  .date-col{text-align:right;flex-shrink:0}
+  .ist-date{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+  .ist-time{font-size:12px;color:var(--color-text-tertiary);margin-top:2px}
+  .sources{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+  .src{font-size:11px;padding:3px 9px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-tertiary)}
+  .status-bar{display:flex;align-items:center;background:var(--color-background-secondary);border:0.5px solid var(--color-border-success);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1rem;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#639922;flex-shrink:0}
+  .status-txt{font-size:13px;color:var(--color-text-secondary)}
+  .tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem}
+  .tab{font-size:12px;padding:5px 12px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:transparent;color:var(--color-text-secondary);cursor:pointer;white-space:nowrap;font-family:var(--font-sans)}
+  .tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent;font-weight:500}
+  .cat-section{display:none;flex-direction:column;gap:10px}
+  .cat-section.visible{display:flex}
+  .ncard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;transition:border-color .15s}
+  .ncard:hover{border-color:var(--color-border-secondary)}
+  .nmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .nsrc{font-size:11px;font-weight:500;color:var(--color-text-info);text-transform:uppercase;letter-spacing:.05em}
+  .ntime{font-size:11px;color:var(--color-text-tertiary)}
+  .nhead{font-size:14px;font-weight:500;color:var(--color-text-primary);line-height:1.5;margin-bottom:5px}
+  .nsum{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+  .footer{margin-top:1.5rem;text-align:center;font-size:11px;color:var(--color-text-tertiary);padding:12px 0;border-top:0.5px solid var(--color-border-tertiary)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div>
+      <div class="brand-row">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-info)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">Bangalore Morning Digest</div>
+          <div class="brand-sub">3 headlines per category · Powered by Claude + Web Search</div>
+        </div>
+      </div>
+    </div>
+    <div class="date-col">
+      <div class="ist-date">Monday, 30 November 2026</div>
+      <div class="ist-time">9:00 AM IST</div>
+    </div>
+  </div>
+
+  <div class="sources">
+    <span class="src">Times of India</span>
+    <span class="src">The Hindu</span>
+    <span class="src">Deccan Herald</span>
+    <span class="src">InShorts</span>
+    <span class="src">NDTV</span>
+    <span class="src">Economic Times</span>
+    <span class="src">MSN India</span>
+    <span class="src">Google News</span>
+  </div>
+
+  <div class="status-bar">
+    <div class="dot"></div>
+    <span class="status-txt">Digest loaded &nbsp;·&nbsp; Monday, 30 November 2026 &nbsp;·&nbsp; 9:00 AM IST</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('local',this)">Local Bangalore</button>
+    <button class="tab" onclick="switchTab('national',this)">National India</button>
+    <button class="tab" onclick="switchTab('business',this)">Business &amp; Finance</button>
+    <button class="tab" onclick="switchTab('tech',this)">Technology</button>
+    <button class="tab" onclick="switchTab('intl',this)">International</button>
+  </div>
+
+  <!-- LOCAL BANGALORE -->
+  <div class="cat-section visible" id="cat-local">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Deccan Herald / Metro Rail Today</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Namma Metro Network Becomes India&rsquo;s Second Largest at 103.6 km After Pink Line Opens</div>
+      <div class="nsum">The elevated section of Namma Metro&rsquo;s Pink Line — a 7.5 km stretch from Kalena Agrahara to Suddagunte Palya with six stations — opened on November 14, 2026, pushing the total operational network to 103.6 km and making Bengaluru&rsquo;s metro the second-largest in India. Average daily ridership crossed 916,000 in April 2026, and BMRCL is proceeding with Phase 2 underground construction, with completion targeted for mid-2027.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Deccan Herald / The Hindu</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">InMobi Signs ₹65-Crore Naming Rights MoU With BMRCL for Ibbaluru Metro Station on ORR Line</div>
+      <div class="nsum">BMRCL signed a ₹65-crore MoU with tech giant InMobi on November 3, 2026, granting the firm naming rights to what will be branded as the Ibbaluru (InMobi) metro station on the upcoming Outer Ring Road corridor. The deal is part of BMRCL&rsquo;s strategy to generate non-fare revenue through corporate naming partnerships, with the ORR stretch — where InMobi&rsquo;s global headquarters is located — targeted for inauguration in mid-2027.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Bengaluru Feed / Times of India</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Bengaluru Traffic Police Ban Two-Wheelers on Ballari Road Flyover Near Hebbal Amid Safety Push</div>
+      <div class="nsum">Bengaluru Traffic Police have imposed a prohibition on two-wheelers using the Ballari Road flyover near Hebbal, citing repeated accidents caused by slow-moving two-wheelers obstructing high-speed traffic on the elevated corridor. The restriction is part of a wider pre-December enforcement drive targeting accident-prone arterial roads, with violators facing spot fines, as the city braces for a surge in traffic during the festive and holiday season.</div>
+    </div>
+  </div>
+
+  <!-- NATIONAL INDIA -->
+  <div class="cat-section" id="cat-national">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Today / NewsBytesApp</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">India Q2 FY27 GDP Grows 7.4%–7.8%, Beating RBI&rsquo;s 7.2% Forecast as Manufacturing Surges</div>
+      <div class="nsum">India&rsquo;s Ministry of Statistics and Programme Implementation released second-quarter FY27 GDP data today showing year-on-year growth in the range of 7.4%–7.8%, above the Reserve Bank of India&rsquo;s 7.2% projection and broadly in line with the Reuters poll consensus of 7.6%. Strong performances in manufacturing, mining, and financial services were the primary drivers, more than offsetting weaker agricultural output stemming from an uneven monsoon season.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">The Week / NDTV</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Trump Calls PM Modi &lsquo;A Great Leader,&rsquo; Signals Confidence India–US Trade Deal Will Be Finalised</div>
+      <div class="nsum">US President Donald Trump publicly praised Prime Minister Narendra Modi on November 30, 2026, calling himself &lsquo;a big Modi fan&rsquo; and describing Modi as &lsquo;a great leader,&rsquo; while expressing optimism that a bilateral trade deal between the two countries was within reach. The remarks came during active negotiations over tariff structures, with the Trump administration having previously reduced duties on Indian exports, though a planned Section 301 forced-labour review continues to be a sticking point.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">CNN / NDTV Sports</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Virat Kohli Announces Retirement From Test Cricket, Ending a Historic Red-Ball Career</div>
+      <div class="nsum">Indian batting legend Virat Kohli has announced his retirement from Test cricket, closing a storied career in which he amassed over 9,000 Test runs and captained India to historic series wins in England and Australia. Kohli had previously stepped down from T20 internationals and will continue to represent India in ODIs; his announcement has drawn tributes from across the cricketing world, with the Board of Control for Cricket in India hailing him as one of the greatest to have played the format.</div>
+    </div>
+  </div>
+
+  <!-- BUSINESS & FINANCE -->
+  <div class="cat-section" id="cat-business">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Bloomberg / Economic Times</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Bloomberg: India Growth Seen Near 8% Again With More Rate Hikes Ahead as Q2 FY27 Data Lands</div>
+      <div class="nsum">Bloomberg&rsquo;s analysis on November 30 forecasts India&rsquo;s growth trajectory approaching 8% again in the near term, following today&rsquo;s official Q2 FY27 GDP release showing 7.4%–7.8% expansion and cementing India&rsquo;s status as the world&rsquo;s fastest-growing major economy. However, the report also warns that persistently elevated inflation — with tur dal prices alone rising 19% amid tight supplies — could prompt the RBI to consider further monetary tightening in its upcoming December policy review.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Standard / NSDL</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">FPIs Pour Record ₹1.54 Lakh Crore Into Indian Equities in November, Reversing Two Months of Selling</div>
+      <div class="nsum">Foreign Portfolio Investors channelled a net ₹1.54 lakh crore into Indian equities between November 2 and 27, 2026 — far surpassing earlier monthly records — as global funds returned to India on the back of strong GDP growth prospects, a relatively stable rupee, and improving corporate earnings visibility. The massive inflows come after two consecutive months of foreign selling driven by West Asia conflict concerns and US dollar strength, and analysts say the trend could continue into December if macro data remains supportive.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Standard / Mint</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">BPCL Board Clears Landmark ₹1.27 Lakh Crore Petrochemical Complex at Ramayapatnam, Andhra Pradesh</div>
+      <div class="nsum">Bharat Petroleum Corporation Ltd&rsquo;s board approved on November 28 a ₹1,26,656 crore integrated refinery and petrochemical complex at Ramayapatnam in Andhra Pradesh, in what would be one of the largest single capital investments in India&rsquo;s energy sector history. The project is expected to substantially boost India&rsquo;s domestic refining capacity and reduce petrochemical import dependence, with BPCL set to announce phased construction timelines and financing arrangements in the weeks ahead.</div>
+    </div>
+  </div>
+
+  <!-- TECHNOLOGY -->
+  <div class="cat-section" id="cat-tech">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Standard / Inc42</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Bengaluru&rsquo;s Ripik.ai Closes $14 Million Series B to Expand Industrial AI Into Robotics and Digital Twins</div>
+      <div class="nsum">Bengaluru-based Ripik.ai, which builds computer vision intelligence for heavy industrial manufacturing processes, raised $14 million in a Series B round led by Gaja Capital, with plans to extend its platform into robotics and digital twin applications. The funding reflects growing investor appetite for physical AI — where real-world environments are monitored and optimised by machine learning — as Indian manufacturing increasingly turns to automation for quality control and worker safety.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Standard / Analytics India Magazine</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">India&rsquo;s AI and Startup Boom Is Still in &lsquo;Early Stages,&rsquo; Says Peak XV&rsquo;s Rajan Anandan</div>
+      <div class="nsum">Peak XV Partners&rsquo; Managing Director Rajan Anandan told Business Standard that despite India crossing 4,500 active AI startups and attracting over $50 billion in global AI funding under the IndiaAI Mission, the country&rsquo;s ecosystem remains in its early stages as it builds compute infrastructure, trains foundation models, and scales consumer AI applications. Anandan noted that India now has more consumer AI startups than the United States, and projects India&rsquo;s AI market could grow to $126 billion by 2030 with a potential GDP impact of $1.7 trillion by 2035.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Elets CIO / MediaNama</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">OpenAI India Predicts Voice-First, Multilingual and Android-Dominated AI Adoption Curve</div>
+      <div class="nsum">OpenAI India&rsquo;s Managing Director Prabhjeet Singh said at an industry event that India&rsquo;s artificial intelligence adoption will be led by voice interfaces, multilingual experiences, and Android-heavy mobile users — a trajectory quite different from the text-based, desktop-first patterns seen in Western markets. Singh&rsquo;s remarks highlight the unique product design requirements for the Indian market, where linguistic diversity across 22 scheduled languages and over 700 million smartphone users demand localised, low-bandwidth AI solutions.</div>
+    </div>
+  </div>
+
+  <!-- INTERNATIONAL -->
+  <div class="cat-section" id="cat-intl">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">ABC News / Reuters</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Taiwan&rsquo;s Opposition Retains Taipei in Local Polls Watched Closely by Beijing</div>
+      <div class="nsum">Taiwan&rsquo;s opposition party retained control of Taipei City in local elections held over the weekend, delivering a setback to the ruling Democratic Progressive Party and drawing intense scrutiny from Beijing, which views Taiwanese electoral outcomes as bellwethers for public sentiment on cross-strait relations. International observers noted that the elections were conducted in an orderly manner with high turnout, underscoring Taiwan&rsquo;s democratic resilience despite persistent military pressure from mainland China.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">ABC News / AP</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Pakistan to Deploy Troops to Saudi Arabia as Houthi Attacks Escalate Gulf Security Threat</div>
+      <div class="nsum">Pakistan announced plans to send military personnel to Saudi Arabia to bolster the kingdom&rsquo;s defences in the face of intensifying Houthi missile and drone strikes, with Islamabad citing its longstanding strategic partnership with Riyadh as the basis for the deployment. The move comes as the broader conflict linked to the Iran–US standoff continues to destabilise Gulf security, and Saudi Arabia has been accelerating requests for allied military support to protect critical infrastructure including oil facilities and airports.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">ABC News / BBC</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Egypt Highway Inferno Kills Over 30 on Cairo–Alexandria Motorway; Probe Launched</div>
+      <div class="nsum">A catastrophic fire on a major Egyptian highway connecting Cairo and Alexandria killed more than 30 people after a collision between heavy fuel-carrying vehicles triggered a chain of explosions on a heavily trafficked stretch of road. Emergency services worked through the night to rescue survivors and clear wreckage, as Egyptian authorities opened an investigation into vehicle inspection lapses and road safety standards on the country&rsquo;s busiest inter-city corridor.</div>
+    </div>
+  </div>
+
+  <div class="footer">Bangalore Morning Digest &nbsp;·&nbsp; Monday, 30 November 2026 &nbsp;·&nbsp; 9:00 AM IST &nbsp;·&nbsp; Powered by Claude + Web Search</div>
+
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.cat-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('cat-' + id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
