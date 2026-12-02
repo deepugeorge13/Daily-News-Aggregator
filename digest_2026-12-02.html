@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bangalore Morning Digest — December 2, 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f5f5f3;
+    --color-background-tertiary: #eeede8;
+    --color-background-info: #e6f1fb;
+    --color-background-success: #eaf3de;
+    --color-background-warning: #faeeda;
+    --color-background-danger: #fcebeb;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #5f5e5a;
+    --color-text-tertiary: #888780;
+    --color-text-info: #0c447c;
+    --color-text-success: #27500a;
+    --color-text-warning: #633806;
+    --color-text-danger: #791f1f;
+    --color-border-tertiary: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.22);
+    --color-border-primary: rgba(0,0,0,0.32);
+    --color-border-info: #b5d4f4;
+    --color-border-success: #c0dd97;
+    --color-border-warning: #fac775;
+    --color-border-danger: #f7c1c1;
+    --font-sans: system-ui, -apple-system, sans-serif;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #1e1e1c;
+      --color-background-secondary: #2a2a28;
+      --color-background-tertiary: #242422;
+      --color-background-info: #042c53;
+      --color-background-success: #173404;
+      --color-background-warning: #412402;
+      --color-background-danger: #501313;
+      --color-text-primary: #f0efe8;
+      --color-text-secondary: #b4b2a9;
+      --color-text-tertiary: #888780;
+      --color-text-info: #b5d4f4;
+      --color-text-success: #c0dd97;
+      --color-text-warning: #fac775;
+      --color-text-danger: #f7c1c1;
+      --color-border-tertiary: rgba(255,255,255,0.1);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary: rgba(255,255,255,0.28);
+      --color-border-info: #0c447c;
+      --color-border-success: #3b6d11;
+      --color-border-warning: #854f0b;
+      --color-border-danger: #a32d2d;
+    }
+  }
+  body { font-family: var(--font-sans); background: var(--color-background-tertiary); min-height: 100vh; padding: 1.5rem 1rem; }
+  .app { max-width: 680px; margin: 0 auto; padding: 1.5rem 0; }
+  .header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:12px;flex-wrap:wrap}
+  .brand-row{display:flex;align-items:center;gap:10px}
+  .brand-icon{width:38px;height:38px;border-radius:var(--border-radius-md);background:var(--color-background-info);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .brand-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+  .brand-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+  .date-col{text-align:right;flex-shrink:0}
+  .ist-date{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+  .ist-time{font-size:12px;color:var(--color-text-tertiary);margin-top:2px}
+  .sources{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+  .src{font-size:11px;padding:3px 9px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-tertiary)}
+  .status-bar{display:flex;align-items:center;background:var(--color-background-secondary);border:0.5px solid var(--color-border-success);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1rem;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#639922;flex-shrink:0}
+  .status-txt{font-size:13px;color:var(--color-text-secondary)}
+  .tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem}
+  .tab{font-size:12px;padding:5px 12px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:transparent;color:var(--color-text-secondary);cursor:pointer;white-space:nowrap;font-family:var(--font-sans)}
+  .tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent;font-weight:500}
+  .cat-section{display:none;flex-direction:column;gap:10px}
+  .cat-section.visible{display:flex}
+  .ncard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;transition:border-color .15s}
+  .ncard:hover{border-color:var(--color-border-secondary)}
+  .nmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .nsrc{font-size:11px;font-weight:500;color:var(--color-text-info);text-transform:uppercase;letter-spacing:.05em}
+  .ntime{font-size:11px;color:var(--color-text-tertiary)}
+  .nhead{font-size:14px;font-weight:500;color:var(--color-text-primary);line-height:1.5;margin-bottom:5px}
+  .nsum{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+  .footer{margin-top:1.5rem;text-align:center;font-size:11px;color:var(--color-text-tertiary);padding:12px 0;border-top:0.5px solid var(--color-border-tertiary)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div>
+      <div class="brand-row">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-info)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">Bangalore Morning Digest</div>
+          <div class="brand-sub">3 headlines per category · Powered by Claude + Web Search</div>
+        </div>
+      </div>
+    </div>
+    <div class="date-col">
+      <div class="ist-date">Wednesday, 2 December 2026</div>
+      <div class="ist-time">9:00 AM IST</div>
+    </div>
+  </div>
+
+  <div class="sources">
+    <span class="src">Times of India</span>
+    <span class="src">The Hindu</span>
+    <span class="src">Deccan Herald</span>
+    <span class="src">InShorts</span>
+    <span class="src">NDTV</span>
+    <span class="src">Economic Times</span>
+    <span class="src">MSN India</span>
+    <span class="src">Google News</span>
+  </div>
+
+  <div class="status-bar">
+    <div class="dot"></div>
+    <span class="status-txt">Digest loaded &nbsp;·&nbsp; Wednesday, 2 December 2026 &nbsp;·&nbsp; 9:00 AM IST</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('local',this)">Local Bangalore</button>
+    <button class="tab" onclick="switchTab('national',this)">National India</button>
+    <button class="tab" onclick="switchTab('business',this)">Business &amp; Finance</button>
+    <button class="tab" onclick="switchTab('tech',this)">Technology</button>
+    <button class="tab" onclick="switchTab('intl',this)">International</button>
+  </div>
+
+  <!-- LOCAL BANGALORE -->
+  <div class="cat-section visible" id="cat-local">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Deccan Herald</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Four Arrested for Road Rage Attack on Auto Driver in Bengaluru's HSR Layout</div>
+      <div class="nsum">Police arrested four individuals in HSR Layout, Bengaluru, after they assaulted an auto-rickshaw driver following a traffic altercation, registering a case under relevant IPC sections. Investigators used CCTV footage from the area to identify and apprehend all four suspects within hours of the incident being reported.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Bengaluru Feed / BBMP</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Two-Wheeler Ban Enforced on Ballari Road Flyover Near Hebbal to Ease Peak-Hour Congestion</div>
+      <div class="nsum">Bengaluru traffic authorities have imposed a ban on two-wheelers on the Ballari Road flyover near Hebbal as part of efforts to decongest one of the city's busiest arterial stretches during morning and evening peak hours. Commuters on two-wheelers are being directed to use the service road below the flyover, with traffic police deployed at both ends to ensure compliance.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Bengaluru Feed / Aero India</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Exhibitor Registration Opens for Aero India 2027, Set to Return to Yelahanka Air Force Station in February</div>
+      <div class="nsum">The Defence Research and Development Organisation has opened exhibitor registration for Aero India 2027, the biennial aerospace and defence show scheduled to be held at Yelahanka Air Force Station in Bengaluru in February 2027. Organisers are expecting a record number of domestic and international exhibitors following the success of the 2025 edition, which drew delegations from over 100 countries and saw several significant defence procurement announcements.</div>
+    </div>
+  </div>
+
+  <!-- NATIONAL INDIA -->
+  <div class="cat-section" id="cat-national">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Indian Opinion / Inshorts</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Delimitation Bill Triggers Marathon Lok Sabha Debate; Opposition Calls It Attack on Southern States</div>
+      <div class="nsum">The Delimitation (Second) Bill, 2026 sparked intense debate in Lok Sabha, with BJP MP Nishikant Dubey arguing that the 50% seat expansion is constitutionally necessary to implement the 33% women's reservation by 2029, while opposition parties — including DMK and Trinamool Congress — called the bill disproportionately favourable to northern states. Independent MP Pappu Yadav urged Parliament to carve out separate reservation slots for SC, EBC, OBC, and minority women within the larger women's quota, adding another dimension to an already contentious debate.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">News on Air / Business Standard</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Nationwide Banking Strike Called for December 3; Bank of Baroda and PSU Branches May Be Affected</div>
+      <div class="nsum">Bank employees' unions have called a one-day nationwide strike for December 3, 2026, in protest against pending wage revision demands and alleged government interference in public sector bank operations, with Bank of Baroda branches expected to see significant disruption. Customers have been advised to complete urgent banking transactions today, as ATM refills and cheque clearing may also be delayed across public sector banks during the strike period.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">NDTV / Times of India</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">BJP MP and Former Calcutta HC Judge Abhijit Gangopadhyay Passes Away at 64</div>
+      <div class="nsum">Abhijit Gangopadhyay, BJP MP from Tamluk constituency in West Bengal and a former judge of the Calcutta High Court known for his high-profile rulings on school recruitment scams, has passed away at the age of 64 after a brief illness. Gangopadhyay had resigned from the judiciary in 2024 and joined the BJP before winning his parliamentary seat, and his passing drew tributes from across the political spectrum including from West Bengal Chief Minister Mamata Banerjee.</div>
+    </div>
+  </div>
+
+  <!-- BUSINESS & FINANCE -->
+  <div class="cat-section" id="cat-business">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Pulse by Zerodha / Business Today</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Sensex Sheds 800 Points, Nifty Slips Below 25,900 at Open as Global Cues Weigh on Sentiment</div>
+      <div class="nsum">Indian benchmark indices opened sharply lower on Wednesday, with the BSE Sensex dropping around 800 points and the NSE Nifty 50 falling below 25,900, tracking weak global cues and profit-booking in heavyweight IT and financial stocks after a strong November run. Analysts attributed the sell-off to renewed concerns over RBI's rate trajectory and a strengthening US dollar, while mid-cap and small-cap indices saw steeper percentage declines.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Standard / Economic Times</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">India GDP Grows 7.9% in Q2 FY27, Beating Estimates as Manufacturing and Services Surge</div>
+      <div class="nsum">India's gross domestic product expanded 7.9% year-on-year in the July–September quarter of FY2026-27, surpassing the consensus estimate of 7.7% and marking the fifth consecutive quarter of above-7% growth, driven by strong manufacturing output and services sector activity. The robust print reinforces India's position as the world's fastest-growing major economy and complicates the RBI's upcoming rate decision, with some economists now expecting the central bank to hold rates at its December meeting.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Bloomberg India / Economic Times</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Tata Sons Board Approves Listing Proposal by 5:1 Vote; Noel Tata Dissents Amid December RBI Deadline</div>
+      <div class="nsum">The Tata Sons board has voted 5:1 to proceed with a proposed public listing of the conglomerate's holding company, with Tata Trusts chairman Noel Tata casting the lone dissenting vote, citing concerns over long-term governance and philanthropy structures. The board's decision comes as Tata Sons has begun preliminary discussions with investment banks ahead of an RBI-mandated December 11 deadline that requires the company to either list or restructure its upper-layer NBFC classification.</div>
+    </div>
+  </div>
+
+  <!-- TECHNOLOGY -->
+  <div class="cat-section" id="cat-tech">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Digitimes / Economic Times</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Google Sets Up AI System Assembly Hub in Visakhapatnam, Marking Deepest India Manufacturing Push Yet</div>
+      <div class="nsum">Google has announced it will assemble rack-scale AI computing systems at a new facility in Visakhapatnam, Andhra Pradesh, complemented by a dedicated logistics hub nearby — the company's most significant manufacturing commitment in India to date, reportedly backed by support from the Andhra Pradesh government's industrial incentive scheme. The move is seen as part of a broader global push by US tech giants to diversify AI hardware supply chains away from Taiwan and China, and comes as India positions itself as a key alternative under its semiconductor mission.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">TICE / TechCrunch</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Bengaluru's Soket AI Raises $27 Million in Seed Round to Build Specialised AI Infrastructure for Indian Enterprises</div>
+      <div class="nsum">Bengaluru-based Soket AI has closed a $27 million seed funding round that includes both capital and compute support, aimed at building AI infrastructure solutions tailored for Indian enterprise and government deployments that require data sovereignty and low-latency inference. The round follows a surge in Indian AI startup funding, with the sector raising $857 million in November 2026 alone — a sharp rebound — as global and domestic investors bet on India's expanding AI consumption market.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">TechStory / The Hindu</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">OpenAI Challenges India's Copyright Jurisdiction at Delhi HC, Argues AI Training on Overseas Servers Is Beyond Indian Law</div>
+      <div class="nsum">OpenAI has filed submissions in the Delhi High Court arguing that India's copyright law cannot apply to AI model training conducted on servers located outside the country, as part of its defence in a copyright infringement lawsuit brought by news agency ANI over the use of published content to train its models. The case is being closely watched across the Indian media and tech industry, as a ruling in ANI's favour could set a precedent requiring AI companies to either license Indian content or exclude it from training datasets for models deployed in India.</div>
+    </div>
+  </div>
+
+  <!-- INTERNATIONAL -->
+  <div class="cat-section" id="cat-intl">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">SBS News / AP</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Warren Buffett, Legendary Investor and Berkshire Hathaway Chairman, Passes Away at 96</div>
+      <div class="nsum">Warren Buffett, widely regarded as the greatest investor of the 20th and 21st centuries and the architect of Berkshire Hathaway's transformation into one of the world's largest conglomerates, has passed away at the age of 96, according to multiple reports emerging on December 2, 2026. His designated successor Greg Abel, who had been Berkshire's CEO since Buffett's retirement in 2024, paid tribute, saying Buffett's investment philosophy and ethical framework would continue to guide the company he built over six decades.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">SBS News / Yonhap</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Kim Jong Un Holds Summit With Xi Jinping in Beijing During Rare State Visit, Denuclearisation Not Discussed</div>
+      <div class="nsum">North Korean leader Kim Jong Un met with Chinese President Xi Jinping in Beijing on Tuesday during a rare state visit that is Kim's first trip to China since 2019, with both leaders affirming the importance of the bilateral relationship without any mention of denuclearisation or the North's weapons programme. Xi voiced firm support for North Korea and stated that China backs Pyongyang's efforts to safeguard its sovereignty, while Kim pledged to prioritise the North Korea-China relationship — the visit is seen as a diplomatic counterbalance to increased US pressure in the region.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Daily Digest / Reuters</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Nvidia CEO Jensen Huang Testifies Before US House in Closed Session, Denies Knowing Former Partner Was a Chinese Spy</div>
+      <div class="nsum">Nvidia CEO Jensen Huang appeared before a closed-door US House Intelligence Committee hearing and denied having any knowledge that a former business associate had been operating as a Chinese intelligence agent, as Washington intensifies scrutiny of semiconductor companies' ties to China. President Trump subsequently voiced public support for Huang, saying he believed his account, in a statement that relieved markets and sent Nvidia shares higher in extended trading as investors had been concerned about potential regulatory action against the chip giant.</div>
+    </div>
+  </div>
+
+  <div class="footer">Bangalore Morning Digest &nbsp;·&nbsp; Wednesday, 2 December 2026 &nbsp;·&nbsp; 9:00 AM IST &nbsp;·&nbsp; Powered by Claude + Web Search</div>
+
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.cat-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('cat-' + id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
