@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bangalore Morning Digest — December 4, 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f5f5f3;
+    --color-background-tertiary: #eeede8;
+    --color-background-info: #e6f1fb;
+    --color-background-success: #eaf3de;
+    --color-background-warning: #faeeda;
+    --color-background-danger: #fcebeb;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #5f5e5a;
+    --color-text-tertiary: #888780;
+    --color-text-info: #0c447c;
+    --color-text-success: #27500a;
+    --color-text-warning: #633806;
+    --color-text-danger: #791f1f;
+    --color-border-tertiary: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.22);
+    --color-border-primary: rgba(0,0,0,0.32);
+    --color-border-info: #b5d4f4;
+    --color-border-success: #c0dd97;
+    --color-border-warning: #fac775;
+    --color-border-danger: #f7c1c1;
+    --font-sans: system-ui, -apple-system, sans-serif;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #1e1e1c;
+      --color-background-secondary: #2a2a28;
+      --color-background-tertiary: #242422;
+      --color-background-info: #042c53;
+      --color-background-success: #173404;
+      --color-background-warning: #412402;
+      --color-background-danger: #501313;
+      --color-text-primary: #f0efe8;
+      --color-text-secondary: #b4b2a9;
+      --color-text-tertiary: #888780;
+      --color-text-info: #b5d4f4;
+      --color-text-success: #c0dd97;
+      --color-text-warning: #fac775;
+      --color-text-danger: #f7c1c1;
+      --color-border-tertiary: rgba(255,255,255,0.1);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary: rgba(255,255,255,0.28);
+      --color-border-info: #0c447c;
+      --color-border-success: #3b6d11;
+      --color-border-warning: #854f0b;
+      --color-border-danger: #a32d2d;
+    }
+  }
+  body { font-family: var(--font-sans); background: var(--color-background-tertiary); min-height: 100vh; padding: 1.5rem 1rem; }
+  .app { max-width: 680px; margin: 0 auto; padding: 1.5rem 0; }
+  .header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:12px;flex-wrap:wrap}
+  .brand-row{display:flex;align-items:center;gap:10px}
+  .brand-icon{width:38px;height:38px;border-radius:var(--border-radius-md);background:var(--color-background-info);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .brand-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+  .brand-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+  .date-col{text-align:right;flex-shrink:0}
+  .ist-date{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+  .ist-time{font-size:12px;color:var(--color-text-tertiary);margin-top:2px}
+  .sources{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+  .src{font-size:11px;padding:3px 9px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-tertiary)}
+  .status-bar{display:flex;align-items:center;background:var(--color-background-secondary);border:0.5px solid var(--color-border-success);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1rem;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#639922;flex-shrink:0}
+  .status-txt{font-size:13px;color:var(--color-text-secondary)}
+  .tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem}
+  .tab{font-size:12px;padding:5px 12px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:transparent;color:var(--color-text-secondary);cursor:pointer;white-space:nowrap;font-family:var(--font-sans)}
+  .tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent;font-weight:500}
+  .cat-section{display:none;flex-direction:column;gap:10px}
+  .cat-section.visible{display:flex}
+  .ncard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;transition:border-color .15s}
+  .ncard:hover{border-color:var(--color-border-secondary)}
+  .nmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .nsrc{font-size:11px;font-weight:500;color:var(--color-text-info);text-transform:uppercase;letter-spacing:.05em}
+  .ntime{font-size:11px;color:var(--color-text-tertiary)}
+  .nhead{font-size:14px;font-weight:500;color:var(--color-text-primary);line-height:1.5;margin-bottom:5px}
+  .nsum{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+  .footer{margin-top:1.5rem;text-align:center;font-size:11px;color:var(--color-text-tertiary);padding:12px 0;border-top:0.5px solid var(--color-border-tertiary)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div>
+      <div class="brand-row">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-info)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">Bangalore Morning Digest</div>
+          <div class="brand-sub">3 headlines per category · Powered by Claude + Web Search</div>
+        </div>
+      </div>
+    </div>
+    <div class="date-col">
+      <div class="ist-date">Friday, 4 December 2026</div>
+      <div class="ist-time">9:00 AM IST</div>
+    </div>
+  </div>
+
+  <div class="sources">
+    <span class="src">Times of India</span>
+    <span class="src">The Hindu</span>
+    <span class="src">Deccan Herald</span>
+    <span class="src">InShorts</span>
+    <span class="src">NDTV</span>
+    <span class="src">Economic Times</span>
+    <span class="src">MSN India</span>
+    <span class="src">Google News</span>
+  </div>
+
+  <div class="status-bar">
+    <div class="dot"></div>
+    <span class="status-txt">Digest loaded &nbsp;·&nbsp; Friday, 4 December 2026 &nbsp;·&nbsp; 9:00 AM IST</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('local',this)">Local Bangalore</button>
+    <button class="tab" onclick="switchTab('national',this)">National India</button>
+    <button class="tab" onclick="switchTab('business',this)">Business &amp; Finance</button>
+    <button class="tab" onclick="switchTab('tech',this)">Technology</button>
+    <button class="tab" onclick="switchTab('intl',this)">International</button>
+  </div>
+
+  <div class="cat-section visible" id="cat-local">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Bengaluru Feed</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">IIIT-Bangalore Students Clinch Top Two Ranks at CyberShield Hackathon, Win ₹8 Lakh</div>
+      <div class="nsum">Students from the International Institute of Information Technology Bangalore took the first and second positions at the national CyberShield Hackathon, earning a combined prize of ₹8 lakh. The win highlights the institute's growing prominence in cybersecurity education and competitive tech events.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Bengaluru Feed / Times of India</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Bengaluru Traffic Police Ban Two-Wheelers on Ballari Road Flyover Near Hebbal</div>
+      <div class="nsum">The Bengaluru Traffic Police have issued a formal prohibition on two-wheelers using the elevated Ballari Road flyover near the Hebbal junction, citing safety hazards and traffic management concerns. Commuters are being redirected to service roads, with enforcement beginning immediately to ease congestion on one of the city's busiest corridors.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Standard / India Tech Network</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Anthropic Partners With Karnataka Government to Train Students and Explore AI in Public Services</div>
+      <div class="nsum">AI safety company Anthropic has signed a partnership with the Karnataka state government to train students and explore applications of artificial intelligence in public service delivery. The collaboration aligns with the state's push to position Bengaluru as India's leading AI hub, with pilot programmes expected to roll out across government departments.</div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="cat-national">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Dainik Jagran / Indian Opinion</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Parliament Passes Delimitation (Second) Bill and Women's Reservation Bill After Heated Debate</div>
+      <div class="nsum">Both the Lok Sabha and the Rajya Sabha passed the Delimitation (Second) Bill, 2026, and the Women's Reservation Bill on Thursday after a day of repeated adjournments and sharp political exchanges. TDP leader Nara Lokesh accused the Congress of misleading South India and women voters by opposing the legislation.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Nation Press / Dainik Jagran</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">India Celebrates Navy Day on December 4, Honouring Operation Trident Legacy</div>
+      <div class="nsum">India observed Indian Navy Day on December 4, commemorating the daring Operation Trident missile strike during the 1971 India-Pakistan War that inflicted heavy losses on the Pakistani navy. Chief Ministers and senior officials across states issued formal greetings, underscoring the Navy's strategic role in securing India's maritime borders.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Dainik Jagran / NDTV</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Bhopal Aalmi Tablighi Ijtema Begins, Lakhs of Devotees Expected Over Four Days</div>
+      <div class="nsum">The annual Aalmi Tablighi Ijtema commenced in Bhopal today and will run through December 7, drawing an expected attendance of several lakh visitors from across India and abroad. Authorities have made extensive security and traffic arrangements to manage the large gathering at one of the country's biggest Islamic congregations.</div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="cat-business">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Standard</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Markets Cautious as RBI MPC Meets; GIFT Nifty Signals Weak Open at 25,795</div>
+      <div class="nsum">Indian equity markets opened on a cautious note on Friday as investors awaited the Reserve Bank of India's monetary policy decision from the ongoing Monetary Policy Committee meeting. Pre-market GIFT Nifty futures indicated a negative start near 25,795, extending Thursday's losses amid global uncertainty.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">TICE News / Entrackr</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Indian Startups Raise $857 Million in November; AI Sector Leads With $227 Million</div>
+      <div class="nsum">India's startup ecosystem raised $857 million across 73 disclosed deals in November 2026, according to data compiled by Entrackr, with artificial intelligence startups capturing $227.15 million of the total. The figures signal a rebound in investor confidence following a sluggish funding environment earlier in the year.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">AI Startup Impact / Sarvam AI</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Sarvam AI Hits $1.5 Billion Valuation, Becomes India's Newest AI Unicorn</div>
+      <div class="nsum">Bengaluru-based AI company Sarvam AI has crossed the $1.5 billion valuation mark, joining the elite group of Indian AI unicorns following its latest funding round. The company, which focuses on building large language models for Indian languages, has seen rapid adoption of its products in government and enterprise sectors.</div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="cat-tech">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Standard / IndiaAI</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Soket AI Closes $27 Million Seed Round Backed by IndiaAI Mission, Launches EKA-1 Model</div>
+      <div class="nsum">Bengaluru-based Soket AI has raised a $27 million seed round led by the IndiaAI Mission under MeitY, making it one of the largest seed rounds for an Indian AI foundation-model startup. Alongside the funding, the company released open weights for EKA-1, a 26-billion-parameter frontier model targeting multilingual and enterprise tasks.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">IndiaAI / Matrix News</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">India Surpasses 4,500 Active AI Startups, Ranks Third Globally After US and China</div>
+      <div class="nsum">India now hosts more than 4,500 active artificial intelligence startups, placing it third in the world after the United States and China, according to the latest industry figures. The milestone reflects years of government investment through the IndiaAI Mission and a surge of private capital flowing into the sector.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">TICE News / India Tech Network</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Indian AI Coding Startup Rocket Shuts Down After Funding Plans Collapse</div>
+      <div class="nsum">Rocket, an Indian artificial intelligence coding assistant startup, has announced it is shutting down operations after its planned funding round failed to materialise. The closure highlights the uneven funding landscape even within the booming AI sector, where investor scrutiny on unit economics and differentiation remains high.</div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="cat-intl">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">SBS Korea / The Shillong Times</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">US-South Korea Discuss Blocking China and Russia in Potential Korean Peninsula Conflict</div>
+      <div class="nsum">US Forces Korea Commander General Brunson stated that Washington and Seoul are actively discussing contingency plans to block potential intervention by China and Russia should a conflict erupt on the Korean Peninsula. The statement comes amid intensified military cooperation between North Korea, China, and Russia, raising concerns across the Indo-Pacific region.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">SBS Korea / The Shillong Times</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">South Korea's Top Court Upholds Five-Year Sentence Against Wife of Ousted President Yoon Suk Yeol</div>
+      <div class="nsum">South Korea's Supreme Court confirmed a five-year prison sentence against Kim Keon Hee, wife of ousted President Yoon Suk Yeol, for accepting luxury gifts in a bribery case that has dominated Korean politics. The ruling adds to the legal pressure surrounding Yoon's inner circle as a second-trial verdict in the 'Pyongyang drone infiltration' case was also expected.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">The Shillong Times / Global News</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Nepal Declares Nearly 4,000 Dead or Missing After Devastating Floods</div>
+      <div class="nsum">Nepal's government has declared that nearly 4,000 people are dead or missing following a series of catastrophic floods that struck multiple regions of the Himalayan nation. Relief and rescue operations are ongoing, with international aid agencies ramping up support as the scale of the humanitarian crisis becomes clearer.</div>
+    </div>
+  </div>
+
+  <div class="footer">Bangalore Morning Digest &nbsp;·&nbsp; Friday, 4 December 2026 &nbsp;·&nbsp; 9:00 AM IST &nbsp;·&nbsp; Powered by Claude + Web Search</div>
+
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.cat-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('cat-' + id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
