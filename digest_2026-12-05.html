@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bangalore Morning Digest — December 5, 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f5f5f3;
+    --color-background-tertiary: #eeede8;
+    --color-background-info: #e6f1fb;
+    --color-background-success: #eaf3de;
+    --color-background-warning: #faeeda;
+    --color-background-danger: #fcebeb;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #5f5e5a;
+    --color-text-tertiary: #888780;
+    --color-text-info: #0c447c;
+    --color-text-success: #27500a;
+    --color-text-warning: #633806;
+    --color-text-danger: #791f1f;
+    --color-border-tertiary: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.22);
+    --color-border-primary: rgba(0,0,0,0.32);
+    --color-border-info: #b5d4f4;
+    --color-border-success: #c0dd97;
+    --color-border-warning: #fac775;
+    --color-border-danger: #f7c1c1;
+    --font-sans: system-ui, -apple-system, sans-serif;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #1e1e1c;
+      --color-background-secondary: #2a2a28;
+      --color-background-tertiary: #242422;
+      --color-background-info: #042c53;
+      --color-background-success: #173404;
+      --color-background-warning: #412402;
+      --color-background-danger: #501313;
+      --color-text-primary: #f0efe8;
+      --color-text-secondary: #b4b2a9;
+      --color-text-tertiary: #888780;
+      --color-text-info: #b5d4f4;
+      --color-text-success: #c0dd97;
+      --color-text-warning: #fac775;
+      --color-text-danger: #f7c1c1;
+      --color-border-tertiary: rgba(255,255,255,0.1);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary: rgba(255,255,255,0.28);
+      --color-border-info: #0c447c;
+      --color-border-success: #3b6d11;
+      --color-border-warning: #854f0b;
+      --color-border-danger: #a32d2d;
+    }
+  }
+  body { font-family: var(--font-sans); background: var(--color-background-tertiary); min-height: 100vh; padding: 1.5rem 1rem; }
+  .app { max-width: 680px; margin: 0 auto; padding: 1.5rem 0; }
+  .header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:12px;flex-wrap:wrap}
+  .brand-row{display:flex;align-items:center;gap:10px}
+  .brand-icon{width:38px;height:38px;border-radius:var(--border-radius-md);background:var(--color-background-info);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .brand-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+  .brand-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+  .date-col{text-align:right;flex-shrink:0}
+  .ist-date{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+  .ist-time{font-size:12px;color:var(--color-text-tertiary);margin-top:2px}
+  .sources{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+  .src{font-size:11px;padding:3px 9px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-tertiary)}
+  .status-bar{display:flex;align-items:center;background:var(--color-background-secondary);border:0.5px solid var(--color-border-success);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1rem;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#639922;flex-shrink:0}
+  .status-txt{font-size:13px;color:var(--color-text-secondary)}
+  .tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem}
+  .tab{font-size:12px;padding:5px 12px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:transparent;color:var(--color-text-secondary);cursor:pointer;white-space:nowrap;font-family:var(--font-sans)}
+  .tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent;font-weight:500}
+  .cat-section{display:none;flex-direction:column;gap:10px}
+  .cat-section.visible{display:flex}
+  .ncard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;transition:border-color .15s}
+  .ncard:hover{border-color:var(--color-border-secondary)}
+  .nmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .nsrc{font-size:11px;font-weight:500;color:var(--color-text-info);text-transform:uppercase;letter-spacing:.05em}
+  .ntime{font-size:11px;color:var(--color-text-tertiary)}
+  .nhead{font-size:14px;font-weight:500;color:var(--color-text-primary);line-height:1.5;margin-bottom:5px}
+  .nsum{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+  .footer{margin-top:1.5rem;text-align:center;font-size:11px;color:var(--color-text-tertiary);padding:12px 0;border-top:0.5px solid var(--color-border-tertiary)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div>
+      <div class="brand-row">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-info)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">Bangalore Morning Digest</div>
+          <div class="brand-sub">3 headlines per category · Powered by Claude + Web Search</div>
+        </div>
+      </div>
+    </div>
+    <div class="date-col">
+      <div class="ist-date">Saturday, 5 December 2026</div>
+      <div class="ist-time">9:00 AM IST</div>
+    </div>
+  </div>
+
+  <div class="sources">
+    <span class="src">Times of India</span>
+    <span class="src">The Hindu</span>
+    <span class="src">Deccan Herald</span>
+    <span class="src">InShorts</span>
+    <span class="src">NDTV</span>
+    <span class="src">Economic Times</span>
+    <span class="src">MSN India</span>
+    <span class="src">Google News</span>
+  </div>
+
+  <div class="status-bar">
+    <div class="dot"></div>
+    <span class="status-txt">Digest loaded &nbsp;·&nbsp; Saturday, 5 December 2026 &nbsp;·&nbsp; 9:00 AM IST</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('local',this)">Local Bangalore</button>
+    <button class="tab" onclick="switchTab('national',this)">National India</button>
+    <button class="tab" onclick="switchTab('business',this)">Business &amp; Finance</button>
+    <button class="tab" onclick="switchTab('tech',this)">Technology</button>
+    <button class="tab" onclick="switchTab('intl',this)">International</button>
+  </div>
+
+  <!-- LOCAL BANGALORE -->
+  <div class="cat-section visible" id="cat-local">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Bengaluru Feed / Traffic Police</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Bengaluru Traffic Police Ban Two-Wheelers on Ballari Road Flyover Near Hebbal</div>
+      <div class="nsum">Bengaluru traffic police have imposed a ban on two-wheelers using the Ballari Road flyover near Hebbal, citing congestion and safety concerns on one of the city's busiest arterial stretches. The restriction, effective immediately, is expected to redirect thousands of daily two-wheeler commuters to alternate routes, adding to the peak-hour pressure on parallel roads.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Deccan Herald / The Hindu</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Karnataka Cabinet Withdraws Parks Amendment Bill After Widespread Protests at Lalbagh</div>
+      <div class="nsum">The Karnataka state cabinet has decided to withdraw the contentious Parks Amendment Bill following a wave of public protests centred at Lalbagh Botanical Garden in Bengaluru, where citizens gathered to oppose proposed changes to green-space management regulations. The move is seen as a significant climbdown by the government, which had faced cross-party criticism and civic pressure over fears that the bill would open park land to commercial encroachment.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Standard / Deccan Herald</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Anthropic Partners with Karnataka Government to Expand AI Education and Explore AI in Public Administration</div>
+      <div class="nsum">US AI company Anthropic has signed a partnership with the Karnataka government to scale AI literacy programmes across the state's schools and colleges, while also exploring the use of AI tools in public administration and citizen services. The agreement positions Bengaluru as a key hub in Anthropic's India expansion and aligns with the state's broader ambition to lead India's AI ecosystem alongside its dominant IT sector.</div>
+    </div>
+  </div>
+
+  <!-- NATIONAL INDIA -->
+  <div class="cat-section" id="cat-national">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">RBI / Economic Times</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">RBI MPC Raises Repo Rate by 50 Bps to 6%, Lifts FY27 GDP Growth Forecast to 7.5%</div>
+      <div class="nsum">The Reserve Bank of India's Monetary Policy Committee hiked the benchmark repo rate by 50 basis points to 6.00%, signalling continued vigilance on inflation that has remained above the central bank's 6% upper tolerance limit. Despite the tightening move, the RBI raised its full-year FY27 GDP growth forecast to 7.5%, reflecting confidence in India's domestic consumption and investment trajectory even as global uncertainty persists.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">NDTV / ANI</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">India at UNSC Calls for Immediate End to Attacks on Commercial Ships; 20 Indian Seafarers Killed in West Asia and Black Sea in 2026</div>
+      <div class="nsum">India's UN Ambassador Parvathaneni Harish urged the UN Security Council to take urgent action to protect commercial shipping lanes, disclosing that 20 Indian seafarers were killed in attacks in the West Asian and Black Sea regions during 2026, with two more still unaccounted for. The statement follows a sharp rise in maritime incidents linked to geopolitical conflicts and comes as the government separately pushes for stronger multilateral maritime security frameworks.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">PTI / Times of India</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Four Cheetah Cubs Born at Kuno National Park, Pushes India's Total Cheetah Count to 66</div>
+      <div class="nsum">India's cheetah reintroduction programme received a fresh boost with the birth of four cubs at Kuno National Park in Madhya Pradesh, bringing the country's total cheetah population to 66. The development marks continued progress in Project Cheetah, which began in 2022, and conservationists say natural births are a critical milestone for establishing a self-sustaining wild population on the subcontinent.</div>
+    </div>
+  </div>
+
+  <!-- BUSINESS & FINANCE -->
+  <div class="cat-section" id="cat-business">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Zerodha Pulse / Economic Times</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Sensex Jumps 600 Points, Nifty Near 25,750 as Markets Rally on RBI Rate Decision</div>
+      <div class="nsum">Indian equity markets surged in early trade, with the BSE Sensex climbing over 600 points and the Nifty 50 approaching the 25,750 mark, buoyed by investor response to the RBI's MPC decision and expectations of continued economic resilience. Market participants are closely watching the RBI's commentary on inflation and liquidity management as key inputs for near-term portfolio positioning.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">NITI Aayog / Business Standard</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">India Overtakes Japan to Become World's 4th Largest Economy with Nominal GDP Exceeding $3.7 Trillion</div>
+      <div class="nsum">India has officially surpassed Japan to claim the position of the world's fourth largest economy, with its nominal GDP crossing $3.7 trillion, according to NITI Aayog CEO BVR Subrahmanyam. The milestone, which tracks a trajectory economists had projected for the late 2020s, reflects robust growth in services, manufacturing, and digital sectors, and reignites discussions about India's path toward becoming a $5-trillion economy within this decade.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Entrackr / YourStory</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Indian Startups Raised $857 Million Across 73 Deals in November 2026, Signalling Sustained Funding Momentum</div>
+      <div class="nsum">India's startup ecosystem closed November 2026 with $857 million raised across 73 disclosed funding rounds, according to data compiled by Entrackr, underscoring the continued recovery in venture capital activity after a cautious 2024–25. AI, fintech, and deeptech verticals dominated deal flow, with early-stage rounds accounting for a larger share of transactions as investors backed new bets amid a maturing mid-stage and late-stage market.</div>
+    </div>
+  </div>
+
+  <!-- TECHNOLOGY -->
+  <div class="cat-section" id="cat-tech">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">The Tribune / Business Standard</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Bengaluru's Soket AI Closes $27M Seed Round Backed by IndiaAI Mission, Releases Open-Weights EKA-1 Foundation Model</div>
+      <div class="nsum">Bengaluru-based Soket AI has raised $27 million in a seed round, with approximately $21 million coming from the IndiaAI Mission in the form of compute and storage support, and the remainder from private investors. The company simultaneously released an open-weights version of its 26-billion-parameter EKA-1 model, making it one of 12 organisations selected by the government's IndiaAI initiative to develop sovereign foundation models for India.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">TICE News / Entrackr</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Industrial AI Startup Ripik.ai Raises $14M Series B; Semiconductor Startup Ixana Closes $16M Round for AI Wearable Chips</div>
+      <div class="nsum">Industrial AI company Ripik.ai secured a $14 million Series B round led by Gaja Capital, backing its computer-vision platform for manufacturing quality control used by major Indian factories. In the same week, semiconductor startup Ixana closed a $16 million funding round to accelerate development and commercialisation of its wireless chip technology aimed at AI-powered wearables, underscoring growing investor interest in India's hardware and deeptech segment.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">The Local Samosa / Inc42</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Indian AI Coding Startup Rocket to Wind Down on December 31 After Funding Round Fails to Close</div>
+      <div class="nsum">Rocket, an Indian AI-powered coding startup, is preparing to shut down operations on December 31, 2026, after a planned fundraising round failed to materialise amid a tightening venture capital environment for early-stage software tools. The closure marks one of the more visible failures in India's AI coding-assistant space, which has seen increased competition from well-funded international incumbents and broader consolidation across the developer-tools segment.</div>
+    </div>
+  </div>
+
+  <!-- INTERNATIONAL -->
+  <div class="cat-section" id="cat-intl">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">SBS / Reuters</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Seoul Appeals Court Sentences Former South Korean President Yoon Suk Yeol to 23 Years in Prison Over December 3 Martial Law Declaration</div>
+      <div class="nsum">A Seoul appeals court handed former South Korean President Yoon Suk Yeol a 23-year prison sentence — seven years shorter than his initial trial — for his role in the short-lived December 3 martial law declaration that triggered a constitutional crisis and his subsequent impeachment. The ruling comes almost exactly two years after the incident and closes a turbulent legal chapter for one of South Korea's most polarising political figures, though his supporters have vowed to continue appeals.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">CBS News / NPR</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Trump Confirms US F-16 Crash Near Strait of Hormuz, Demands Lasting Iran Deal or Threatens Fresh Strikes</div>
+      <div class="nsum">President Donald Trump confirmed that a US F-16 fighter jet crashed near the Strait of Hormuz amid ongoing tensions with Iran, while simultaneously demanding Tehran agree to a durable diplomatic settlement or face renewed American military action. The statement escalates a confrontation that has rattled global oil markets and shipping traffic through the strategically vital waterway, with crude prices remaining elevated on supply disruption fears.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">AFP / Euronews</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Sahel States Formally Withdraw from the International Criminal Court, Deepening Rift with Western-Led Institutions</div>
+      <div class="nsum">Mali, Burkina Faso, and Niger — the three Sahel nations that form the Alliance of Sahel States — have formally announced their withdrawal from the International Criminal Court, citing the tribunal's perceived bias toward African nations and their broader pivot away from Western-led multilateral institutions. The move follows a string of ICC proceedings related to atrocities in the region and coincides with the countries' deepening security and economic ties with Russia and other non-Western partners.</div>
+    </div>
+  </div>
+
+  <div class="footer">Bangalore Morning Digest &nbsp;·&nbsp; Saturday, 5 December 2026 &nbsp;·&nbsp; 9:00 AM IST &nbsp;·&nbsp; Powered by Claude + Web Search</div>
+
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.cat-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('cat-' + id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
