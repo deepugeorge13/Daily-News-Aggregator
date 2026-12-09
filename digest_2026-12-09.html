@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bangalore Morning Digest — December 9, 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f5f5f3;
+    --color-background-tertiary: #eeede8;
+    --color-background-info: #e6f1fb;
+    --color-background-success: #eaf3de;
+    --color-background-warning: #faeeda;
+    --color-background-danger: #fcebeb;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #5f5e5a;
+    --color-text-tertiary: #888780;
+    --color-text-info: #0c447c;
+    --color-text-success: #27500a;
+    --color-text-warning: #633806;
+    --color-text-danger: #791f1f;
+    --color-border-tertiary: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.22);
+    --color-border-primary: rgba(0,0,0,0.32);
+    --color-border-info: #b5d4f4;
+    --color-border-success: #c0dd97;
+    --color-border-warning: #fac775;
+    --color-border-danger: #f7c1c1;
+    --font-sans: system-ui, -apple-system, sans-serif;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #1e1e1c;
+      --color-background-secondary: #2a2a28;
+      --color-background-tertiary: #242422;
+      --color-background-info: #042c53;
+      --color-background-success: #173404;
+      --color-background-warning: #412402;
+      --color-background-danger: #501313;
+      --color-text-primary: #f0efe8;
+      --color-text-secondary: #b4b2a9;
+      --color-text-tertiary: #888780;
+      --color-text-info: #b5d4f4;
+      --color-text-success: #c0dd97;
+      --color-text-warning: #fac775;
+      --color-text-danger: #f7c1c1;
+      --color-border-tertiary: rgba(255,255,255,0.1);
+      --color-border-secondary: rgba(255,255,255,0.18);
+      --color-border-primary: rgba(255,255,255,0.28);
+      --color-border-info: #0c447c;
+      --color-border-success: #3b6d11;
+      --color-border-warning: #854f0b;
+      --color-border-danger: #a32d2d;
+    }
+  }
+  body { font-family: var(--font-sans); background: var(--color-background-tertiary); min-height: 100vh; padding: 1.5rem 1rem; }
+  .app { max-width: 680px; margin: 0 auto; padding: 1.5rem 0; }
+  .header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:12px;flex-wrap:wrap}
+  .brand-row{display:flex;align-items:center;gap:10px}
+  .brand-icon{width:38px;height:38px;border-radius:var(--border-radius-md);background:var(--color-background-info);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .brand-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+  .brand-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+  .date-col{text-align:right;flex-shrink:0}
+  .ist-date{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+  .ist-time{font-size:12px;color:var(--color-text-tertiary);margin-top:2px}
+  .sources{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+  .src{font-size:11px;padding:3px 9px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-tertiary)}
+  .status-bar{display:flex;align-items:center;background:var(--color-background-secondary);border:0.5px solid var(--color-border-success);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1rem;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#639922;flex-shrink:0}
+  .status-txt{font-size:13px;color:var(--color-text-secondary)}
+  .tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem}
+  .tab{font-size:12px;padding:5px 12px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:transparent;color:var(--color-text-secondary);cursor:pointer;white-space:nowrap;font-family:var(--font-sans)}
+  .tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent;font-weight:500}
+  .cat-section{display:none;flex-direction:column;gap:10px}
+  .cat-section.visible{display:flex}
+  .ncard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;transition:border-color .15s}
+  .ncard:hover{border-color:var(--color-border-secondary)}
+  .nmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .nsrc{font-size:11px;font-weight:500;color:var(--color-text-info);text-transform:uppercase;letter-spacing:.05em}
+  .ntime{font-size:11px;color:var(--color-text-tertiary)}
+  .nhead{font-size:14px;font-weight:500;color:var(--color-text-primary);line-height:1.5;margin-bottom:5px}
+  .nsum{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+  .footer{margin-top:1.5rem;text-align:center;font-size:11px;color:var(--color-text-tertiary);padding:12px 0;border-top:0.5px solid var(--color-border-tertiary)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div>
+      <div class="brand-row">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-info)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">Bangalore Morning Digest</div>
+          <div class="brand-sub">3 headlines per category · Powered by Claude + Web Search</div>
+        </div>
+      </div>
+    </div>
+    <div class="date-col">
+      <div class="ist-date">Wednesday, 9 December 2026</div>
+      <div class="ist-time">9:00 AM IST</div>
+    </div>
+  </div>
+
+  <div class="sources">
+    <span class="src">Times of India</span>
+    <span class="src">The Hindu</span>
+    <span class="src">Deccan Herald</span>
+    <span class="src">InShorts</span>
+    <span class="src">NDTV</span>
+    <span class="src">Economic Times</span>
+    <span class="src">MSN India</span>
+    <span class="src">Google News</span>
+  </div>
+
+  <div class="status-bar">
+    <div class="dot"></div>
+    <span class="status-txt">Digest loaded &nbsp;·&nbsp; Wednesday, 9 December 2026 &nbsp;·&nbsp; 9:00 AM IST</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('local',this)">Local Bangalore</button>
+    <button class="tab" onclick="switchTab('national',this)">National India</button>
+    <button class="tab" onclick="switchTab('business',this)">Business &amp; Finance</button>
+    <button class="tab" onclick="switchTab('tech',this)">Technology</button>
+    <button class="tab" onclick="switchTab('intl',this)">International</button>
+  </div>
+
+  <!-- LOCAL BANGALORE -->
+  <div class="cat-section visible" id="cat-local">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Metro Rail News / Newsable</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Namma Metro Pink Line Underground Trial Runs Begin; May 2027 Launch Targeted</div>
+      <div class="nsum">BMRCL commenced underground trial operations on the Pink Line between S.G. Palya and Shivajinagar on December 5–6, marking a critical milestone for the corridor extending toward Nagawara. Trains will run at six-minute headways using all 16 available train sets, with passenger services now targeted for around May 2027 pending safety clearances.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Beloud / Business Standard</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">BMRCL, BIAL Flag Pending Works at Kempegowda Airport Metro Station</div>
+      <div class="nsum">Officials from BMRCL and Bangalore International Airport Limited (BIAL) jointly reviewed the two metro stations at Kempegowda International Airport, flagging high-tension power supply connections and drainage as key pending items. A substantial portion of the finishing work at the airport terminal station has already been completed, and both agencies have agreed to prioritise the outstanding tasks.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Deccan Herald / The Hindu</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Karnataka Issues Third Preliminary Land Acquisition Notice for Bengaluru Metro Phase 3</div>
+      <div class="nsum">The Karnataka government has issued its third preliminary land acquisition notification for Package 1 of Bengaluru Metro's Phase 3 expansion, signalling continued momentum for the city's next major metro corridor. The repeated notifications reflect both the complexity of acquiring urban land parcels and the state's intent to push construction forward on the long-awaited network extension.</div>
+    </div>
+  </div>
+
+  <!-- NATIONAL INDIA -->
+  <div class="cat-section" id="cat-national">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">DD News / MENAFN</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Parliament Winter Session Scheduled December 21–30; Only 7 Working Days Planned</div>
+      <div class="nsum">President Murmu has summoned both the Lok Sabha and Rajya Sabha for the 18th Lok Sabha's Winter Session from December 21 to 30, 2026. After accounting for the Christmas holiday, only seven working days remain, drawing criticism from opposition parties who have called the curtailed session inadequate for legislative business.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Saudi Gazette / AP</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Lok Sabha Passes Delimitation Bill to Expand House from 543 to 850 Seats</div>
+      <div class="nsum">India's lower house passed the Delimitation (Second) Bill, 2026, by 363 votes to 166, clearing the required two-thirds majority; the legislation would expand the Lok Sabha from 543 to as many as 850 constituencies. The revised bill guarantees every state and union territory a 50% increase in parliamentary seats, though opposition parties have questioned the timing and its link to the women's reservation quota.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">CNBC / Economic Times</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">India's Q2 FY27 GDP Grows 7.9%, Beats Forecasts; RBI Raises Full-Year Outlook to 7.5%</div>
+      <div class="nsum">India's economy expanded 7.9% in the July–September quarter, surpassing analysts' consensus estimate of 7.6% and driven primarily by financial services, real estate, IT and professional services sectors. The Reserve Bank of India subsequently revised its FY27 GDP growth forecast upward to 7.5% from 7.1%, even as it tightened monetary policy to rein in above-target inflation.</div>
+    </div>
+  </div>
+
+  <!-- BUSINESS & FINANCE -->
+  <div class="cat-section" id="cat-business">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">ETV Bharat / Business Standard</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">RBI Raises Repo Rate 50 bps to 6%; Governor Signals Further Tightening Possible</div>
+      <div class="nsum">The Reserve Bank of India's Monetary Policy Committee, in its December 2–4 meeting, raised the repo rate by 50 basis points to 6.0%, calling inflation pressures "entrenched and broad-based" with retail CPI at 6.09% — above the upper tolerance band. Governor Sanjay Malhotra did not rule out additional hikes, bringing cumulative increases since October to 75 basis points.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Business Standard / HDFC Sky</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Sensex Dips 71 Points to 84,406, Nifty Flat at 25,935 as Investors Await US Fed Decision</div>
+      <div class="nsum">Indian equity markets closed cautiously on December 8, with the BSE Sensex shedding 71 points to 84,406.94 and the Nifty 50 settling at 25,935.35 — a 14-point gain that failed to hold the 26,000 mark. Consumer durables and realty stocks outperformed, while banking and IT sectors weighed on broader indices ahead of the US Federal Reserve's rate decision scheduled for today.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">BusinessToday / IMF</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">India on Track to Overtake Germany as World's 4th Largest Economy by 2030</div>
+      <div class="nsum">A new analysis citing IMF projections shows India is set to surpass Germany and become the world's fourth-largest economy by 2030, underpinned by robust domestic consumption, digital infrastructure growth and a rising manufacturing base. The IMF has also raised its 2026 India growth forecast to 7%, reinforcing confidence in the country's long-term economic trajectory despite near-term inflationary pressures.</div>
+    </div>
+  </div>
+
+  <!-- TECHNOLOGY -->
+  <div class="cat-section" id="cat-tech">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Telangana Today / Inc42</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Indian AI Startups Raise Record $1.6 Billion in First Nine Months of 2026</div>
+      <div class="nsum">A Tracxn report reveals Indian AI startups attracted $1.6 billion across 87 equity rounds from January to September 2026, nearly doubling the total from the same period a year earlier. The third quarter alone saw $438 million spread across 35 deals, though concentration remains high — four transactions involving Yotta, Emergent, Sarvam AI and Freehand accounted for roughly 90% of disclosed Q3 AI funding.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">AI News / Economic Times</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">HCLTech Explores $500 Million AI and Deeptech Fund to Back Indian Startups</div>
+      <div class="nsum">HCL Technologies is evaluating the creation of a $500 million fund focused on AI and deeptech ventures, which would position it among India's largest corporate backers of early-stage technology companies. The move signals growing strategic interest from large Indian IT firms in owning stakes in the next generation of AI-native businesses, rather than merely partnering with them.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">IndiaAI / TICE News</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Bengaluru's Soket AI Closes $27 Million Seed Round with IndiaAI Mission Backing</div>
+      <div class="nsum">Soket AI, a Bengaluru-based artificial intelligence startup, has raised $27 million in seed funding through a combination of government support under the IndiaAI Mission and private investment, one of the largest seed rounds in the Indian AI ecosystem this year. The company is developing foundational AI infrastructure targeting enterprise clients, with the IndiaAI Mission backing reflecting the government's push to build domestic AI capabilities.</div>
+    </div>
+  </div>
+
+  <!-- INTERNATIONAL -->
+  <div class="cat-section" id="cat-intl">
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">RTE / Reuters</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">AfD's Ulrich Siegmund Elected Premier of Saxony-Anhalt, Germany's First Far-Right State Leader Since WWII</div>
+      <div class="nsum">Germany's Alternative für Deutschland party has achieved a historic milestone as Ulrich Siegmund was elected premier of the eastern state of Saxony-Anhalt, marking the country's first far-right state government since the end of World War II. The development has alarmed mainstream political parties and triggered debate across Europe about the growing electoral strength of nationalist movements in EU member states.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Consortium News / J.Post</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Israel Conducts Repeated Raids in Southern Syria; Turkey Warns of Destabilisation Risk</div>
+      <div class="nsum">Israeli forces have carried out multiple strikes and shelling operations in Syria's Daraa and Quneitra governorates, including a December 4 attack that killed four people; Syrian monitoring groups counted dozens of incursions in November alone. Turkey's Foreign Minister Hakan Fidan publicly warned that continued Israeli military operations threaten Syria's hard-won stability, raising diplomatic tensions between Ankara and Tel Aviv.</div>
+    </div>
+    <div class="ncard">
+      <div class="nmeta"><span class="nsrc">Le Monde / Jerusalem Post</span><span class="ntime">Today · 9:00 AM IST</span></div>
+      <div class="nhead">Assad Remains Under Kremlin Protection on Second Anniversary of His Overthrow, Russia Bars Public Appearances</div>
+      <div class="nsum">On the second anniversary of Bashar al-Assad's removal from power — now celebrated as Syria's National Day — Le Monde reports that Russia continues to shelter the former Syrian president under strict Kremlin protocols, barring him from making any public statements or appearances. The report highlights the awkward position Moscow finds itself in, maintaining a low-profile relationship with a leader whose regime it failed to save.</div>
+    </div>
+  </div>
+
+  <div class="footer">Bangalore Morning Digest &nbsp;·&nbsp; Wednesday, 9 December 2026 &nbsp;·&nbsp; 9:00 AM IST &nbsp;·&nbsp; Powered by Claude + Web Search</div>
+
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.cat-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('cat-' + id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
